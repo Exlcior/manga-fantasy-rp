@@ -14,7 +14,7 @@ s&box groups servers by game ident. Every server started with the Manga & Fantas
 
 A player only downloads the base and the content of the server they join, never the content of the others.
 
-**You need:** s&box, a Steam account, some C#, and a machine with at least 4 GB of free RAM. An empty server already uses 2.4 GB and takes about 10 GB of disk.
+**You need:** your own dedicated server, at home or with the host of your choice. The power it needs depends on your server: players, map, gameplay. For reference, an empty server used 2.4 GB of RAM and about 10 GB of disk in our test.
 
 ## 1. Get the base
 
