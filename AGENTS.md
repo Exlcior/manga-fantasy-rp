@@ -13,7 +13,7 @@ Guide for AI coding agents. This file is enough to start coding. Open [TUTORIAL.
 ## Hard rules
 
 1. Keep `Org` and `Ident` in the `.sbproj`. Changing them removes the server from the list.
-2. Never publish this project. Only separate `addon` packs are published, after the owner agrees.
+2. This folder is the owner's server, not a game to publish: it runs on their dedicated server, which sends the client code to players. Only assets go online, in a separate `addon` project, after the owner agrees.
 3. No key, password or token in the project or a pack: clients can read both. Load them on the server with `FileSystem.Data`.
 4. The client is untrusted. The server checks identity, rights, price, distance and cooldown for every request.
 5. Private logic goes in `*.Server.cs`. All other code reaches players as readable text.
@@ -88,7 +88,7 @@ public sealed partial class Shop
 - The `Resources` list of the `.sbproj` does not change this on a dedicated server.
 - Compile images to textures. Name data files `prices.json_c` and load that exact name.
 - Use lowercase paths: Linux is case-sensitive.
-- Files sent by the server arrive at about 1 MB/s for a player joining from the list. Move heavy assets to a Workshop pack, then remove them from the project.
+- Files sent by the server arrive at about 1 MB/s for a player joining from the list. Move heavy assets to a Workshop addon listed in the server's `config/workshop.json`, then remove them from the project.
 - Git ignores `*_c` files, so a fresh clone has no compiled assets. Copy the server from a compiled project.
 
 ## Workflow

@@ -2,7 +2,7 @@
 
 ## Why not do it like Garry's Mod?
 
-In Garry's Mod, each server sends its gamemode to players, and the list sorts servers by gamemode name. In s&box, players load a game published on sbox.game, and the list groups servers **by game**. Two servers built on two different games can never sit together. Sharing one base is the way to share one list.
+In Garry's Mod, each server sends its gamemode to players, and the list sorts servers by gamemode name. In s&box, players load a game published on sbox.game (here, the empty base, already online), then your server sends its own content. The list groups servers **by game**. Two servers built on two different games can never sit together. Sharing one base is the way to share one list.
 
 ## Is it free?
 

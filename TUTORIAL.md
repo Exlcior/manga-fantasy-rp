@@ -6,11 +6,15 @@ Manga & Fantasy RP is a shared, empty base. You build your server on top of it, 
 
 s&box groups servers by game ident. Every server started with the Manga & Fantasy RP ident is therefore listed together.
 
-| Part | Who provides it | What the player gets |
-| --- | --- | --- |
-| Manga & Fantasy RP base, one empty scene | Manga & Fantasy RP, on the Workshop | Installed automatically, once |
-| Your code, menus and rules | You, from your server | Client code only; your server code stays with you |
-| Your heavy assets | You, in a Workshop pack | Downloaded automatically by Steam |
+**You have no game to publish.** The only game on s&box is the empty base, and it is already online. Your copy of the project is your server: you run it on your own machine, and players download what they need when they join.
+
+| What the player gets | Where it comes from |
+| --- | --- |
+| Manga & Fantasy RP base, one empty scene | The category's page, once. You have nothing to do |
+| Your client code, menus and styles | Your server sends them directly |
+| Your heavy assets | The Workshop addon you set on your server (step 4). Steam downloads it |
+| Compiled assets you left out of the addon | Your server sends them too, but more slowly |
+| Your server code (`.Server.cs`) | Nobody gets it: it never leaves your server |
 
 A player only downloads the base and the content of the server they join, never the content of the others.
 
@@ -25,7 +29,7 @@ A player only downloads the base and the content of the server they join, never 
 
 There is nothing to request and nobody to ask: your server appears in the list once it runs.
 
-**Never click “Publish” from this project.** It carries the Manga & Fantasy RP ident. Your server does not need to be published.
+**Do not use the editor's “Publish” button on this project.** That button is for putting a game online, and your server is not one: starting it is enough. The only thing you will publish is your assets addon, a separate project (step 4).
 
 ## 2. Build your server
 
@@ -88,7 +92,9 @@ public sealed partial class Shop
 
 ## 4. Send your assets
 
-Put almost everything heavy in a Workshop pack. Files sent by your own server arrive slowly when the player joins from the list.
+Put almost everything heavy in a Workshop addon, called “pack” below. You choose which one your server uses, and Steam downloads it when a player joins.
+
+The pack is optional. Without one, your server sends its compiled assets itself, which is fine for a few small files but slow for big ones when the player joins from the list.
 
 | Method | Measured on 23 December 2026, one player | For 3 GB |
 | --- | --- | --- |

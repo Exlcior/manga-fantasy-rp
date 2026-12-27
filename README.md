@@ -26,10 +26,21 @@ This project is the shared, empty base that makes it possible. Build your own ma
 | `Assets/scenes/start.scene` | The only scene: sun, sky, ground, camera and a player who can walk |
 | `Code/Assembly.cs` | The only code file: three `using` lines |
 
-## Two rules to remember
+## You have no game to publish
 
-1. Keep `Org` and `Ident` in the `.sbproj` as they are. They put your server in the list.
-2. Never publish this project. Only your asset packs get published, as separate addon projects.
+**Your copy of this folder is your server.** Run it on your dedicated server and keep `Org` and `Ident` in the `.sbproj` as they are: they put you in the list. The only game on s&box is the empty base, and it is already online.
+
+When players join, everything downloads by itself:
+
+| What the player gets | Where it comes from |
+| --- | --- |
+| The empty base | The category's page, once. You have nothing to do |
+| Your client code, menus and styles | Your server sends them directly |
+| Your models, textures, sounds and other heavy assets | The Workshop addon you create and set on your server. Steam downloads it |
+| Compiled assets you left out of the addon | Your server sends them too, but more slowly. Fine for small files |
+| Your server code (`.Server.cs`) | Nobody gets it: it never leaves your server |
+
+So the only thing you put online is your assets addon, and a small server can start without one.
 
 ## Check it yourself
 
