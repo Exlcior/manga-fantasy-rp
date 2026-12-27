@@ -50,7 +50,7 @@ You lose the shared list, not your work. The base is under the MIT licence, so y
 
 ## What about DMCA claims?
 
-The base contains no third-party content. Each team is responsible for what it adds: its models, sounds, names and Workshop pack. A claim should target the pack or server concerned, but Facepunch and Valve decide what they take down. Original content, or content you have the rights to, is the only safe choice.
+The base only contains s&box components and a scene from Facepunch's free templates. Each team is responsible for what it adds: its models, sounds, names and Workshop pack. A claim should target the pack or server concerned, but Facepunch and Valve decide what they take down. Original content, or content you have the rights to, is the only safe choice.
 
 ## Can I leave?
 

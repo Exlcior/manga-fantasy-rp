@@ -18,16 +18,22 @@ A player only downloads the base and the content of the server they join, never 
 
 ## 1. Get the base
 
-1. Reserve your universe with Manga & Fantasy RP: one server per universe.
-2. Copy this folder, which is the base project, and give your copy your own name.
-3. Open the `.sbproj` file in the s&box editor and press Play to check that it works.
-4. Change the title, but **keep `Org` and `Ident` exactly as they are**. They put your server in the Manga & Fantasy RP list.
+1. On the [GitHub page](https://github.com/Exlcior/manga-fantasy-rp), click **Code**, then **Download ZIP**. Extract it and give the folder your server's name.
+2. Install s&box from Steam, open its editor, and open the `manga_fantasy_rp.sbproj` file.
+3. Press Play. You should walk on a green ground under a blue sky.
+4. Change the title if you like, but **keep `Org` and `Ident` exactly as they are**. They put your server in the Manga & Fantasy RP list.
+
+There is nothing to request and nobody to ask: your server appears in the list once it runs.
 
 **Never click “Publish” from this project.** It carries the Manga & Fantasy RP ident. Your server does not need to be published.
 
 ## 2. Build your server
 
-The base is almost empty on purpose: one scene, a ground and a player who can walk. Add your jobs, economy, combat, menus, map, models and sounds. Want building tools, a spawn menu or weapons? Start from [Facepunch's Sandbox](https://github.com/Facepunch/sbox-public/tree/master/game/addons/sandbox) instead: copy its files into your project and keep our `Org` and `Ident`. Its sounds may not be redistributed. Using an AI assistant? The project includes AGENTS.md, a guide it can read before writing any code; start with the prompt at the end of that file.
+The base is almost empty on purpose: one scene, a ground and a player who can walk. Add your jobs, economy, combat, menus, map, models and sounds.
+
+**With an AI assistant:** open the project folder with it and paste the prompt at the end of [AGENTS.md](AGENTS.md). That file tells it the rules, the tools and how to test.
+
+**With building tools, a spawn menu or weapons:** start from [Facepunch's Sandbox](https://github.com/Facepunch/sbox-public/tree/master/game/addons/sandbox) instead: copy its files into your project and keep our `Org` and `Ident`. Its sounds may not be redistributed.
 
 A dedicated server only sends some files to players:
 
@@ -43,7 +49,7 @@ The project’s “Resources” list does not change this: a dedicated server ig
 
 ## 3. Protect your code
 
-Players receive your client code as readable text. Put money, random draws, saves, staff rights and keys in files ending in `.Server.cs`. They never leave your server.
+As in Garry's Mod or nanos world, players receive your client code, and here they can read it as text. Put money, random draws, saves and staff rights in files ending in `.Server.cs`. They never leave your server.
 
 `Shop.cs`, sent to the player:
 
@@ -51,7 +57,10 @@ Players receive your client code as readable text. Put money, random draws, save
 public sealed partial class Shop : Component
 {
 	[Rpc.Host]
-	public void Buy( string item ) => BuyOnServer( Rpc.Caller, item );
+	public void Buy( string item )
+	{
+		BuyOnServer( Rpc.Caller, item );
+	}
 
 	static partial void BuyOnServer( Connection caller, string item );
 }
@@ -65,6 +74,7 @@ public sealed partial class Shop
 	static partial void BuyOnServer( Connection caller, string item )
 	{
 		// Check the player, the price and the money here.
+		// Always use caller to know who is asking.
 	}
 }
 ```
@@ -95,7 +105,7 @@ The test player had a very fast connection. At 100 Mbit/s, expect 4 to 5 minutes
 3. Write `myserver/*` in “Resources”, then check the file list before uploading.
 4. Publish it as **Unlisted**. The pack does not appear in searches, but players can receive it. Do not use “Private”, which would block them.
 5. Note the pack’s number, at the end of its Steam address.
-6. On your server, write that number in `config/workshop.json`:
+6. In the server's folder, the one that contains `sbox-server`, write that number in `config/workshop.json`:
 
 ```json
 [ 1234567890 ]
@@ -111,21 +121,25 @@ Install the dedicated server with [SteamCMD](https://developer.valvesoftware.com
 steamcmd +login anonymous +app_update 1892930 validate +quit
 ```
 
-Copy your project, with its compiled files, to the server machine. Then run, on a single line:
+This creates a folder named `sbox dedicated server` inside SteamCMD's `steamapps/common`.
+
+Copy your project folder from the PC where you opened it in the editor, so that it includes the compiled files (`_c`). A fresh download from GitHub does not have them. Then, from the `sbox dedicated server` folder, run on a single line:
 
 **Windows**
 
 ```bash
-sbox-server.exe +game "C:\myserver\myserver.sbproj" +hostname "My Universe RP" +port 27015 +net_query_port 27016 +net_send_rate 1100 +net_server_download_rate 0
+sbox-server.exe +game "C:\myserver\manga_fantasy_rp.sbproj" +hostname "My Universe RP" +port 27015 +net_query_port 27016 +net_send_rate 1100 +net_server_download_rate 0
 ```
 
 **Linux**
 
 ```bash
-./sbox-server +game /srv/myserver/myserver.sbproj +hostname "My Universe RP" +port 27015 +net_query_port 27016 +net_send_rate 1100 +net_server_download_rate 0
+./sbox-server +game /srv/myserver/manga_fantasy_rp.sbproj +hostname "My Universe RP" +port 27015 +net_query_port 27016 +net_send_rate 1100 +net_server_download_rate 0
 ```
 
-Do not add a map after the project path: the server would load that map instead of `start.scene`, and players could not join. Build your map in the scene. On Linux you also need to link `steamclient.so`, as explained in the [s&box documentation](https://sbox.game/dev/doc/networking/dedicated-servers.md).
+Do not add a map after the project path: the server would load that map instead of `start.scene`, and players could not join. Build your map in the scene.
+
+The server also needs Steam's client files. On Windows, installing Steam is enough. On Linux, or on Windows without Steam, follow the part about the Steam client in the [s&box documentation](https://sbox.game/dev/doc/networking/dedicated-servers.md).
 
 | Setting | What it does |
 | --- | --- |
@@ -158,11 +172,13 @@ Ask someone who does not have your project on their PC to join.
 | A file is missing on Linux only | The file name and the code use different capital letters |
 | Very long first join | Too many assets sent by the server: move them to the pack |
 
-## Manga & Fantasy RP rules
+## Keep the category pleasant for players
 
-- One universe, one server. Yours must be unique.
-- Dedicated servers only.
-- A server that is not open yet has “[IN DEV]” in its name.
-- Do not reuse another server’s assets without their permission.
-- You are responsible for the rights to your content and for following [Facepunch’s server guidelines](https://facepunch.com/legal/servers).
-- Manga & Fantasy RP removes servers that break these rules from its official list.
+Nobody approves or removes servers here. These habits are what make the list worth opening:
+
+- Bring your own world. Several servers can share a theme, but copies help nobody.
+- Put “[IN DEV]” in the name while your server is not open yet, or close it with a password.
+- Say in the name or description which language you play in.
+- Do not reuse another server’s assets without permission.
+
+Two things are not optional: you are responsible for the rights to your content, and [Facepunch’s server guidelines](https://facepunch.com/legal/servers) apply to every server. Facepunch can delist a server that breaks them.

@@ -1,124 +1,115 @@
-# AGENTS.md: building a Manga & Fantasy RP server with an AI assistant
+# AGENTS.md
 
-Instructions for AI coding agents (Claude Code, Codex, Cursor and others) working in this project.
-People: read the tutorial first, then open this folder with your assistant and paste the prompt at the end.
+Guide for AI coding agents. This file is enough to start coding. Open [TUTORIAL.md](TUTORIAL.md) only for the step you need: packs (4), server install and options (5), opening checks (6).
 
-## What this project is
+## Project
 
-- An almost empty s&box game project: one scene (`Assets/scenes/start.scene`), a ground, a walking player and no gameplay code. You build everything else in C# and Razor.
-- It becomes **one** dedicated server listed under Manga & Fantasy RP in the s&box server list.
-- Every Manga & Fantasy RP server shares the same `Org` and `Ident`. That shared ident is what groups them.
-- The owner may change everything else: jobs, economy, combat, UI, map, models, sounds.
+- An empty s&box game (C#, Razor, `GameObject`/`Component` scenes; **not Unity**) that becomes one dedicated roleplay server.
+- Servers sharing this `Org` + `Ident` appear together in the s&box server list. That is the only purpose of the base; the owner designs everything else.
+- `Assets/scenes/start.scene`, the startup scene, contains `Sun`, `2D Skybox`, `Ground`, `Camera`, `Network` and `Player`.
+- `Network` holds a `NetworkHelper`. When a client connects, it clones the disabled `Player` object at a `SpawnPoint` (or at itself) and gives the client ownership. To add player features, put components on `Player`.
+- `Code/Assembly.cs` only holds global usings. There is no other code.
 
 ## Hard rules
 
-1. Never change `Org` or `Ident` in the `.sbproj`. The server would leave the Manga & Fantasy RP list.
-2. Never publish this project. It carries the ident of the shared base. Only content packs get published, as separate addon projects, and only after the owner says yes.
-3. Never put a key, password, token or database address in the project or in a pack. Read them from the server's data folder at runtime.
-4. Never trust the client. The server checks who is asking, whether they may, the price, the distance and the cooldown.
-5. Put private logic in `*.Server.cs`. Everything else is sent to players as readable text.
-6. Do not add assets, names or music the owner has no right to use. Ask when unsure.
-7. Do not copy code or assets from another Manga & Fantasy RP server.
-8. Do not delete or overwrite player saves. Back them up before changing their format.
-9. Never use `+net_allow_local 1` on a public server. It turns off the Steam identity check.
+1. Keep `Org` and `Ident` in the `.sbproj`. Changing them removes the server from the list.
+2. Never publish this project. Only separate `addon` packs are published, after the owner agrees.
+3. No key, password or token in the project or a pack: clients can read both. Load them on the server with `FileSystem.Data`.
+4. The client is untrusted. The server checks identity, rights, price, distance and cooldown for every request.
+5. Private logic goes in `*.Server.cs`. All other code reaches players as readable text.
+6. Use only assets, names and music the owner has the rights to. Never copy another server's.
+7. Back up saves before changing their format. Never delete them.
+8. Ask before anything that publishes, deletes or costs money.
 
-## What reaches the player
+## Tools
 
-| Content | Sent by the server? |
-| --- | --- |
-| `.cs` and `.razor`, except server-only code | Yes, as text |
-| `*.Server.cs` and `#if SERVER` blocks | No |
-| Compiled assets ending in `_c`, `.scss`, `.ttf` | Yes |
-| `.png`, `.jpg`, `.svg`, `.json`, `.bin`, `.txt`, `.otf` | **No** |
-| Files listed in the server's Workshop packs | Yes, through Steam |
+`sbox-cli` ships with s&box, in `<engine>/bin/managed/`, and drives the open editor: scenes, compile results, console, Play, screenshots.
 
-- A dedicated server ignores `Resources` in the `.sbproj`.
-- Turn raw images into compiled textures. Give raw data a name ending in `_c`, such as `prices.json_c`, and load that exact name.
-- File names are case-sensitive on Linux. Use lowercase paths everywhere.
-- Files sent directly from the server list arrive at about 1 MB/s. Keep them small and put heavy assets in a pack.
+- Run `sbox-cli --skill sbox-cli` once and follow it.
+- Edit scenes and prefabs through it, not as raw JSON.
+- After each code change, wait for the compile, then read `compile_status`.
+- API reference: `Sandbox.Engine.xml` in the same folder (search it, do not read it whole), then the [docs](https://sbox.game/dev/doc) and the [engine source](https://github.com/Facepunch/sbox-public). Do not guess an API; the sandbox also blocks many .NET calls.
 
 ## Server-only code
 
-`SERVER` is defined only on a dedicated server. Code in `*.Server.cs` does not exist in the editor's Play mode, so shared code must compile without it. A `partial` method with no body on the client is one way:
+`SERVER` is defined only on a dedicated server, and `*.Server.cs` files are wrapped in `#if SERVER`. The editor's Play mode has neither, so shared code must compile without them. Pattern, checked with the s&box code generator on both sides:
 
 ```csharp
-// Shop.cs: sent to players
+// Shop.cs: sent to players. Put this component on a networked object.
 public sealed partial class Shop : Component
 {
 	[Rpc.Host]
-	public void Buy( string item ) => BuyOnServer( Rpc.Caller, item );
+	public void Buy( string item )
+	{
+		BuyOnServer( Rpc.Caller, item );
+	}
 
 	static partial void BuyOnServer( Connection caller, string item );
 }
-```
 
-```csharp
-// Shop.Server.cs: stays on the server
+// Wallet.cs: sent to players. On the Player object; only the server can change Money.
+public sealed class Wallet : Component
+{
+	[Sync( SyncFlags.FromHost )] public int Money { get; set; }
+}
+
+// Shop.Server.cs: never sent
 public sealed partial class Shop
 {
+	static readonly Dictionary<string, int> Prices = new() { ["bread"] = 5 };
+
 	static partial void BuyOnServer( Connection caller, string item )
 	{
-		// 1. Find the player from caller, never from an argument.
-		// 2. Look up the price on the server.
-		// 3. Check money, distance and cooldown.
-		// 4. Apply the change once, then save.
+		if ( !Prices.TryGetValue( item, out var price ) ) return;
+
+		var wallet = Game.ActiveScene.GetAllComponents<Wallet>()
+			.FirstOrDefault( x => x.Network.Owner == caller );
+
+		if ( wallet is null || wallet.Money < price ) return;
+
+		wallet.Money -= price;
+		FileSystem.Data.WriteJson( $"wallet_{caller.SteamId}.json", wallet.Money );
 	}
 }
 ```
 
-- `partial void` methods return nothing. Send results back with a separate RPC or a synced property.
-- Mark RPCs that only the server may send with `NetFlags.HostOnly`.
-- Mark requests that only the object's owner may send with `NetFlags.OwnerOnly`, or compare `Rpc.Caller` yourself.
-- Give each purchase a unique id so that a repeated request is not paid twice.
-- Client-side data is stored per ident, so all Manga & Fantasy RP servers share it. Prefix local files and settings with your server's name, and never trust what you read there.
+- Identify the player from `Rpc.Caller`, never from an argument.
+- To answer the client, use a synced property or an RPC marked `NetFlags.HostOnly`.
+- `NetFlags.OwnerOnly` limits an RPC to the object's owner.
+- `FileSystem.Data` is per ident. On the server it holds your saves. On a client it is **shared by every server in this list**: prefix file names and never trust the content.
 
-## Workshop packs
+## What reaches players
 
-- A pack is a separate s&box project of type `addon`, with no code, whose `ParentPackage` is the Manga & Fantasy RP ident.
-- Put its files under one folder named after the server, such as `Assets/myserver/`.
-- List them in `Resources` and check the file list before uploading.
-- The owner publishes it as **Unlisted**, never Private.
-- List the pack ids in `config/workshop.json` on the server, for example `[ 1234567890 ]`.
-- Keep a full local copy of every pack.
-- After moving a file to a pack, remove it from the server project, or the server will still send it.
+| Sent by the server | Not sent |
+| --- | --- |
+| `.cs` and `.razor`, minus server-only code | `*.Server.cs`, `#if SERVER` blocks |
+| `*_c` (compiled assets), `.scss`, `.ttf` | `.png` `.jpg` `.svg` `.json` `.bin` `.txt` `.otf` |
 
-## Working method
+- The `Resources` list of the `.sbproj` does not change this on a dedicated server.
+- Compile images to textures. Name data files `prices.json_c` and load that exact name.
+- Use lowercase paths: Linux is case-sensitive.
+- Files sent by the server arrive at about 1 MB/s for a player joining from the list. Move heavy assets to a Workshop pack, then remove them from the project.
+- Git ignores `*_c` files, so a fresh clone has no compiled assets. Copy the server from a compiled project.
 
-1. Read this file, the `.sbproj` and the existing code before changing anything.
-2. Ask the owner for the server's universe, language and the first feature. Then propose a short plan.
-3. Work in small steps. After each one, compile and fix every error before going on.
-4. Check s&box APIs in the [official documentation](https://sbox.game/dev/doc) or the [engine source](https://github.com/Facepunch/sbox-public). Do not guess: the API changes often, and standard .NET calls may be blocked by the sandbox.
-5. Put each feature in its own folder: shared code, server code, UI.
-6. Test in Play for visuals and on a local dedicated server for rules.
-7. Say clearly what was tested, what was not, and what the owner must do by hand.
+## Workflow
 
-## Starting a server
+1. Read the `.sbproj` and `Code/`, then ask for the universe, the language and the first feature if they are missing.
+2. Propose a short plan. Build one feature at a time, each in its own folder under `Code/`.
+3. After each step: compile with no error, then test in Play for movement and visuals.
+4. Test the rules on a local dedicated server, because `.Server.cs` does not run in Play. Start it with the command in tutorial step 5 plus `+net_allow_local 1`, then type `connect local` in the game console. Never use that option on a public server.
+5. Report what you tested, what you did not, and what the owner must do.
 
-Windows, on one line:
+A feature is done when:
 
-```bash
-sbox-server.exe +game "C:\myserver\myserver.sbproj" +hostname "My Universe RP" +port 27015 +net_query_port 27016 +net_send_rate 1100 +net_server_download_rate 0
-```
-
-On Linux, use `./sbox-server` and a Linux path. Keep the `+net_game_server_token` value out of the project and out of any shared log.
-
-## Done means
-
-- [ ] It compiles with no error in the editor and on the dedicated server.
-- [ ] The server appears under Manga & Fantasy RP in the list.
-- [ ] Someone **without the project on their PC** joins and sees the images, data, map and menus.
-- [ ] A test word placed in a `.Server.cs` file cannot be found in what that player received.
-- [ ] Forged or repeated requests give no money, items or rights.
-- [ ] A restart keeps every save.
-
-Testing only on the developer's PC hides missing files, because they are already there.
+- it compiles in the editor and on the dedicated server;
+- forged or repeated requests give nothing;
+- saves survive a restart;
+- someone **without the project on their PC** sees every image, sound and menu. The developer's own PC hides missing files.
 
 ## Prompt to start with
 
 ```text
-Read AGENTS.md and the project, then help me build my Manga & Fantasy RP server.
-My universe: <name>. Language: <language>. First feature: <feature>.
-Start by telling me what already exists and propose a plan in small steps.
-Keep Org and Ident unchanged, keep private rules in .Server.cs files,
-and ask me before anything that is published, deleted or paid for.
+Read AGENTS.md, then help me build my Manga & Fantasy RP server.
+Universe: <name>. Language: <language>. First feature: <feature>.
+Tell me what already exists, then propose a plan in small steps.
 ```
