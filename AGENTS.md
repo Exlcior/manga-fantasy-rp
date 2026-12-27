@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guide for AI coding agents. This file is enough to start coding. Open [TUTORIAL.md](TUTORIAL.md) only for the step you need: packs (4), server install and options (5), opening checks (6).
+Guide for AI coding agents. This file is enough to start coding. Open [TUTORIAL.md](TUTORIAL.md) only for the step you need: assets addon (4), server install and options (5), opening checks (6).
 
 ## Project
 
@@ -13,8 +13,8 @@ Guide for AI coding agents. This file is enough to start coding. Open [TUTORIAL.
 ## Hard rules
 
 1. Keep `Org` and `Ident` in the `.sbproj`. Changing them removes the server from the list.
-2. This folder is the owner's server, not a game to publish: it runs on their dedicated server, which sends the client code to players. Only assets go online, in a separate `addon` project, after the owner agrees.
-3. No key, password or token in the project or a pack: clients can read both. Load them on the server with `FileSystem.Data`.
+2. Never publish this project: it is the owner's server, run from its folder by the dedicated server, which sends the client code to players. Only heavy assets go online, in a separate `addon` project published as Unlisted, after the owner agrees.
+3. No key, password or token in the project or the addon: clients can read both. Load them on the server with `FileSystem.Data`.
 4. The client is untrusted. The server checks identity, rights, price, distance and cooldown for every request.
 5. Private logic goes in `*.Server.cs`. All other code reaches players as readable text.
 6. Use only assets, names and music the owner has the rights to. Never copy another server's.

@@ -29,7 +29,7 @@ A player only downloads the base and the content of the server they join, never 
 
 There is nothing to request and nobody to ask: your server appears in the list once it runs.
 
-**Do not use the editor's “Publish” button on this project.** That button is for putting a game online, and your server is not one: starting it is enough. The only thing you will publish is your assets addon, a separate project (step 4).
+**Never click “Publish” on this project**, now or later. Your dedicated server runs it straight from the folder, so there is nothing to put online. A game you publish gets its own line in the list, outside this category. The only thing you publish is your assets addon, a second project you create in step 4.
 
 ## 2. Build your server
 
@@ -90,11 +90,15 @@ public sealed partial class Shop
 
 [s&box documentation on server-side code](https://sbox.game/dev/doc/networking/dedicated-servers/serverside-code.md)
 
-## 4. Send your assets
+## 4. Put your assets on the Workshop
 
-Put almost everything heavy in a Workshop addon, called “pack” below. You choose which one your server uses, and Steam downloads it when a player joins.
+Your server can send its files to players itself, but slowly. Put your heavy assets in a Workshop addon instead: Steam sends it, and players do not need to subscribe.
 
-The pack is optional. Without one, your server sends its compiled assets itself, which is fine for a few small files but slow for big ones when the player joins from the list.
+### Why not leave everything on the server?
+
+- **Speed.** From the list, a player receives about 1 MB per second from your server. Steam uses their full connection.
+- **Your bandwidth.** Without an addon, your server sends every file to every new player.
+- **Restarts.** In our test, players kept the addon after a server restart, but downloaded the server's own files again.
 
 | Method | Measured on 23 December 2026, one player | For 3 GB |
 | --- | --- | --- |
@@ -104,20 +108,35 @@ The pack is optional. Without one, your server sends its compiled assets itself,
 
 The test player had a very fast connection. At 100 Mbit/s, expect 4 to 5 minutes for 3 GB on the Workshop.
 
-### Create the pack
+### What goes where
 
-1. Create an s&box project of type **addon**, without code, with Manga & Fantasy RP as its target game (`ParentPackage`).
-2. Put your assets in a folder with your own name, such as `Assets/myserver/`, so they do not overwrite another pack’s files.
+| Content | Where | Published? |
+| --- | --- | --- |
+| Models, textures, sounds, animations | Your addon | Yes, as Unlisted |
+| Client code, menus, styles, scenes, a few small assets | Your server's project | No, your server sends them |
+| Server code (`.Server.cs`), keys, saves | Your server only | No, nobody receives them |
+
+A small server can start without an addon: 100 MB sent by the server takes about a minute and a half.
+
+### Step by step
+
+1. In the s&box editor, create a **new project** of type **addon**, next to your server's project. Choose Manga & Fantasy RP as its target game (`ParentPackage`). Do not put any code in it.
+2. Put your assets in a folder with your own name, such as `Assets/myserver/`, so they do not overwrite another addon’s files.
 3. Write `myserver/*` in “Resources”, then check the file list before uploading.
-4. Publish it as **Unlisted**. The pack does not appear in searches, but players can receive it. Do not use “Private”, which would block them.
-5. Note the pack’s number, at the end of its Steam address.
-6. In the server's folder, the one that contains `sbox-server`, write that number in `config/workshop.json`:
+4. **Check which project is open.** It must be the addon, not your server.
+5. Publish it as **Unlisted**. It does not appear in searches, but players can receive it. Do not use “Private”, which would block them.
+6. Note the addon’s number, at the end of its Steam address.
+7. In the server's folder, the one that contains `sbox-server`, write that number in `config/workshop.json`:
 
 ```json
 [ 1234567890 ]
 ```
 
-Players do not need to subscribe. An unlisted pack is not secret: never put code, keys, or assets you have no right to share in it.
+8. In the copy of your project that goes on the server, remove the assets that are now in the addon. Otherwise, your server also sends every copy that differs from the addon's.
+
+To change your assets later, publish the addon again. To change your code, update the project on the server and restart it: nothing to publish.
+
+An unlisted addon is not secret: never put code, keys, or assets you have no right to share in it.
 
 ## 5. Start the server
 
@@ -176,7 +195,7 @@ Ask someone who does not have your project on their PC to join.
 | The server is not under Manga & Fantasy RP | `Org` or `Ident` was changed |
 | Missing images or data | Files not compiled, see step 2 |
 | A file is missing on Linux only | The file name and the code use different capital letters |
-| Very long first join | Too many assets sent by the server: move them to the pack |
+| Very long first join | Too many assets sent by the server: move them to the addon (step 4) |
 
 ## Keep the category pleasant for players
 
