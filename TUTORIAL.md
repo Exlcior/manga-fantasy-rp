@@ -83,7 +83,7 @@ public sealed partial class Shop
 }
 ```
 
-- Check every request on the server: a player can modify their game and send anything.
+- Check every request on the server: it always has the last word.
 - Keep passwords and keys in the server’s data, outside the project.
 - This code only runs on a dedicated server. Test it there, not just with Play.
 - Models, images and menus can be copied. Your server code cannot.
@@ -92,7 +92,7 @@ public sealed partial class Shop
 
 ## 4. Put your assets on the Workshop
 
-Your server can send its files to players itself, but slowly. Put your heavy assets in a Workshop addon instead: Steam sends it, and players do not need to subscribe.
+Your server can send its files to players itself, at about 1 MB per second from the list. For faster downloads, put your heavy assets in a Workshop addon: Steam sends it, and players do not need to subscribe.
 
 ### Why not leave everything on the server?
 
@@ -168,7 +168,7 @@ The server also needs Steam's client files. On Windows, installing Steam is enou
 
 | Setting | What it does |
 | --- | --- |
-| `+net_send_rate 1100` | Best speed measured from the list. The default value loses many packets |
+| `+net_send_rate 1100` | Best speed measured from the list in our test |
 | `+net_server_download_rate 0` | Removes the sending limit shared between players |
 | `+net_game_server_token` | Gives the server a fixed Steam identity. Create the token on [Steam](https://steamcommunity.com/dev/managegameservers) and keep it secret. It should save players from downloading everything again after a restart; not tested yet |
 | `+sv_password` | Closes the server during development; it should stay visible, with a padlock |
@@ -199,11 +199,11 @@ Ask someone who does not have your project on their PC to join.
 
 ## Keep the category pleasant for players
 
-Nobody approves or removes servers here. These habits are what make the list worth opening:
+Every server joins freely. A few habits make the list pleasant for everyone:
 
-- Bring your own world. Several servers can share a theme, but copies help nobody.
+- Bring your own world. Several servers can share a theme, each in its own way.
 - Put “[IN DEV]” in the name while your server is not open yet, or close it with a password.
 - Say in the name or description which language you play in.
-- Do not reuse another server’s assets without permission.
+- Ask for permission before you reuse another server’s assets.
 
-Two things are not optional: you are responsible for the rights to your content, and [Facepunch’s server guidelines](https://facepunch.com/legal/servers) apply to every server. Facepunch can delist a server that breaks them.
+Two rules apply to every server: you are responsible for the rights to your content, and you follow [Facepunch’s server guidelines](https://facepunch.com/legal/servers). Facepunch can delist a server that breaks them.

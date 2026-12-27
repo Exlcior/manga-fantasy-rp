@@ -1,8 +1,8 @@
 # FAQ
 
-## Why not do it like Garry's Mod?
+## How is it different from Garry's Mod?
 
-In Garry's Mod, each server sends its gamemode to players, and the list sorts servers by gamemode name. In s&box, players load a game published on sbox.game (here, the empty base, already online), then your server sends its own content. The list groups servers **by game**. Two servers built on two different games can never sit together. Sharing one base is the way to share one list.
+In Garry's Mod, each server sends its gamemode to players, and the list sorts servers by gamemode name. In s&box, players load a game published on sbox.game (here, the empty base, already online), then your server sends its own content. The list groups servers **by game**, so servers that share one base appear together.
 
 ## Is it free?
 
@@ -18,7 +18,7 @@ The base has no ban list and no removal tool, and you can check that in its code
 
 ## What do server owners gain?
 
-Visibility. Alone, a new server is one line lost among hundreds. Here, players who come for one server see yours too. Your code, saves, community and shop stay yours.
+Visibility. Players who come for one server see yours too. Your code, saves, community and shop stay yours.
 
 ## What does the creator of the category gain?
 
@@ -30,11 +30,11 @@ Over this page: its text, its images and the loading screen. Over the base: publ
 
 ## What about the Play Fund?
 
-The Play Fund is s&box's programme that pays approved games based on player activity. The money would go to the owner of this page, not to the servers that bring the players, so **this category will never apply**. It would almost certainly be refused anyway: every application is reviewed by hand, and an empty base has no gameplay of its own.
+The Play Fund is s&box's programme that pays approved games based on player activity. The money would go to the owner of this page, not to the servers that bring the players, so **this category will never apply**.
 
 ## And if I want Play Fund money for my own server?
 
-Applications are tied to a published game, so a server in this category cannot apply. A separate game would have little chance too. You must have permission for all the content you submit, and many manga and fantasy servers use licensed universes. Roleplay servers also tend to live from their own shop, while s&box created the Play Fund as an alternative to in-game sales. If your universe is original, publish your own game and apply.
+Applications are tied to a published game, not to a server in this category. To apply, publish your own game, with content you made or have permission to use. Facepunch reviews every application by hand.
 
 ## Do you provide dedicated servers?
 

@@ -4,7 +4,7 @@
 
 [s&box page](https://sbox.game/bignoob/manga_fantasy_rp) · [Tutorial](TUTORIAL.md) · [Guide for AI assistants](AGENTS.md) · [Licence](LICENSE)
 
-**The goal: give roleplay a real place on s&box, easy to find and easy to join.** Alone, each new roleplay server is one line lost in the list. Together, they form one category that players can open, browse and come back to.
+**The goal: give roleplay a real place on s&box, easy to find and easy to join.** Together, roleplay servers form one category that players can open, browse and come back to.
 
 This project is the shared, empty base that makes it possible. Build your own manga, anime, fantasy or game-inspired world on top of it, start your dedicated server, and it appears under Manga & Fantasy RP in the s&box server list. It is free, open source, and your server stays yours.
 
@@ -13,7 +13,7 @@ This project is the shared, empty base that makes it possible. Build your own ma
 - **You want to play:** open Manga & Fantasy RP in the s&box server list and pick a server.
 - **You want to open a server:** follow the [tutorial](TUTORIAL.md).
 - **You work with an AI assistant:** open this folder with it and paste the prompt at the end of [AGENTS.md](AGENTS.md).
-- **You have doubts:** read the [FAQ](FAQ.md).
+- **You have a question:** read the [FAQ](FAQ.md).
 
 ## What is inside
 
@@ -32,7 +32,7 @@ This project is the shared, empty base that makes it possible. Build your own ma
 | In the s&box editor | Publish it? | Why |
 | --- | --- | --- |
 | This project, with your code: **your server** | **No** | Your dedicated server runs it straight from the folder. A game you publish gets its own line in the list, outside this category |
-| A second project, of type **addon**, with your models, textures and sounds | **Yes**, as Unlisted | Steam sends it to your players, much faster than your server can |
+| A second project, of type **addon**, with your models, textures and sounds | **Yes**, as Unlisted | Steam sends it to your players at the speed of their connection |
 
 1. Build your server in this project. Keep `Org` and `Ident` as they are and leave the **Publish** button alone.
 2. Create the addon project, put your heavy assets in it, and publish that one.

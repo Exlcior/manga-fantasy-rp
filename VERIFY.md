@@ -1,6 +1,6 @@
 # Check that the published package is this code
 
-You don't have to trust us. s&box lets anyone download what was published, and this page shows how to compare it with this repository, file by file.
+Everything here can be checked. s&box lets anyone download what was published, and this page shows how to compare it with this repository, file by file.
 
 ## The quick check
 
@@ -22,7 +22,7 @@ Those files come through the Steam Workshop. Join any server of the category onc
 python tools/verify.py --steam "C:\Program Files (x86)\Steam\steamapps\workshop\content\590830\3861885390"
 ```
 
-If Steam is installed elsewhere, only the start of the path changes. As long as the package is hidden, Steam only gives it to its owner, so only the quick check works for everyone else.
+If Steam is installed elsewhere, only the start of the path changes.
 
 Each line says `OK` or `DIFF`. A file that was published but isn't in this repository is a `DIFF` too.
 
