@@ -9,7 +9,7 @@ Needs Python 3.8 or newer and nothing else. It only reads, and changes nothing. 
 import argparse, gzip, json, re, struct, sys, urllib.request
 from pathlib import Path
 
-PACKAGE = "bignoob.manga_fantasy_rp"
+PACKAGE = "roleplayhub.manga_fantasy_rp"
 API = "https://public.facepunch.com/sbox/package/manifest/1/"
 ARCHIVE = f".bin/package.{PACKAGE}.cll"
 
@@ -136,7 +136,7 @@ def check_steam(folder, archive, repo):
 def main():
     parser = argparse.ArgumentParser(description="Compare the published s&box package with this repository.")
     parser.add_argument("--revision", type=int, help="a revision number (default: the live one)")
-    parser.add_argument("--steam", type=Path, help="Steam's copy, the folder ending in 590830/3861885390")
+    parser.add_argument("--steam", type=Path, help="Steam's copy, the folder ending in 590830/3864566282")
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parent.parent)
     options = parser.parse_args()
     if options.steam and not options.steam.is_dir():

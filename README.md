@@ -2,7 +2,7 @@
 
 ![Four travellers facing their worlds](presentation/banner.jpg)
 
-[s&box page](https://sbox.game/bignoob/manga_fantasy_rp) · [Tutorial](TUTORIAL.md) · [Guide for AI assistants](AGENTS.md) · [Licence](LICENSE)
+[s&box page](https://sbox.game/roleplayhub/manga_fantasy_rp) · [Tutorial](TUTORIAL.md) · [Guide for AI assistants](AGENTS.md) · [Licence](LICENSE)
 
 **The goal: give roleplay a real place on s&box, easy to find and easy to join.** Together, roleplay servers form one category that players can open, browse and come back to.
 

@@ -19,7 +19,7 @@ It downloads the live revision from Facepunch's servers and compares its code wi
 Those files come through the Steam Workshop. Join any server of the category once, and Steam puts them on your PC. Then give that folder to the script:
 
 ```
-python tools/verify.py --steam "C:\Program Files (x86)\Steam\steamapps\workshop\content\590830\3861885390"
+python tools/verify.py --steam "C:\Program Files (x86)\Steam\steamapps\workshop\content\590830\3864566282"
 ```
 
 If Steam is installed elsewhere, only the start of the path changes.
@@ -28,20 +28,20 @@ Each line says `OK` or `DIFF`. A file that was published but isn't in this repos
 
 ## Without the script
 
-1. Open the [list of revisions](https://public.facepunch.com/sbox/package/versions/2/bignoob.manga_fantasy_rp), then the [files of the live one](https://public.facepunch.com/sbox/package/manifest/1/bignoob.manga_fantasy_rp).
+1. Open the [list of revisions](https://public.facepunch.com/sbox/package/versions/2/roleplayhub.manga_fantasy_rp), then the [files of the live one](https://public.facepunch.com/sbox/package/manifest/1/roleplayhub.manga_fantasy_rp).
 2. Download the address ending in `.cll`. It is the C# source, compressed with gzip: open it with 7-Zip, then with a text editor.
 3. Compare it with the `Code` folder. The extra `__compiler_extra.cs` is written by s&box and only holds names and versions.
 
 ## Older revisions
 
-Each published revision has a Git tag with its number, such as `revision-483712`. Compare it with the code it was made from:
+Each published revision has a Git tag with its number, such as `revision-485884`. Compare it with the code it was made from:
 
 ```
-git worktree add ../published revision-483712
-python tools/verify.py --revision 483712 --repo ../published
+git worktree add ../published revision-485884
+python tools/verify.py --revision 485884 --repo ../published
 ```
 
-The very first revision, 482567, was a copy of Facepunch's Sandbox game. The empty base replaced it, so it has no tag here.
+Before 27 December 2026, the package was published as `bignoob.manga_fantasy_rp`. The tag `revision-483712` belongs to that address.
 
 ## What this proves, and what it doesn't
 

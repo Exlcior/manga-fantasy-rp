@@ -1,7 +1,7 @@
 {
   "Title": "Manga & Fantasy RP",
   "Type": "game",
-  "Org": "bignoob",
+  "Org": "roleplayhub",
   "OrgTitle": null,
   "Ident": "manga_fantasy_rp",
   "Schema": 1,
@@ -36,7 +36,7 @@
       "Roleplay",
       "Social"
     ],
-    "WorkshopId": 3861885390,
+    "WorkshopId": 3864566282,
     "RecommendedMinPlayers": 0,
     "RecommendedMaxPlayers": 0,
     "Coop": false,
