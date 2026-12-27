@@ -21,6 +21,7 @@ This project is the shared, empty base that makes it possible. Build your own ma
 | --- | --- |
 | [TUTORIAL.md](TUTORIAL.md) | Every step, from this folder to an open server |
 | [FAQ.md](FAQ.md) | Why it works this way, cost, removal, copies, DMCA |
+| [VERIFY.md](VERIFY.md) | Check yourself that the published package is this code |
 | [AGENTS.md](AGENTS.md) | A short technical guide and a starting prompt for an AI coding assistant |
 | `manga_fantasy_rp.sbproj` | The project to open in the s&box editor |
 | `Assets/scenes/start.scene` | The only scene: sun, sky, ground, camera and a player who can walk |
